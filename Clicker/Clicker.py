@@ -1,10 +1,12 @@
 import tkinter as tk
 import time
 
+
+
 clicks = 0
 stickmen_activos = False
 tiempo_final = 0
-
+tiempo_stickmen=20
 
 def actualizar_pantalla():
     notificacion.config(text=f"Clicks: {clicks}")
@@ -28,7 +30,7 @@ def activar_stickmen():
         return
 
     stickmen_activos = True
-    tiempo_final = time.monotonic() + 60
+    tiempo_final = time.monotonic() + tiempo_stickmen
 
     boton_stickmen.config(state="disabled")
 
