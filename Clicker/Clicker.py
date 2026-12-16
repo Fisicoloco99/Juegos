@@ -38,6 +38,50 @@ def guardar():
     mensaje_guardado.config(text="se a guardado")
 
 
+def guardar2():
+    cursor.execute("UPDATE informacion SET clicks = ? WHERE id = ?", (clicks,1))
+    print("as,fgvf")
+    cursor.execute("UPDATE informacion SET tiempo_stickmen = ? WHERE id = ?", (tiempo_stickmen,1))
+    cursor.execute("UPDATE informacion SET necesarios_cliscks = ? WHERE id = ?", (necesarios_cliscks,1))
+    cursor.execute("UPDATE informacion SET necesarios_stickman_timpo = ? WHERE id = ?", (necesarios_stickman_timpo,1))
+    cursor.execute("UPDATE informacion SET  necesarios_stickman_clicks = ? WHERE id = ?", ( necesarios_stickman_clicks,1))
+    cursor.execute("UPDATE informacion SET clicks_stickman = ? WHERE id = ?", (clicks_stickman,1))
+
+
+    print("75345")
+    
+    
+    conexion.commit()
+
+def cargar():
+    global clicks, tiempo_stickmen,necesarios_cliscks, necesarios_stickman_timpo, necesarios_stickman_clicks, clicks_stickman
+    
+    cursor = conexion.cursor()
+
+    cursor.execute("SELECT clicks FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    clicks = fila[0] if fila else None
+
+    cursor.execute("SELECT tiempo_stickmen FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    tiempo_stickmen = fila[0] if fila else None
+
+    cursor.execute("SELECT necesarios_cliscks FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    necesarios_cliscks = fila[0] if fila else None
+
+    cursor.execute("SELECT necesarios_stickman_timpo FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    necesarios_stickman_timpo = fila[0] if fila else None
+
+    cursor.execute("SELECT necesarios_stickman_clicks FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    necesarios_stickman_clicks = fila[0] if fila else None
+
+    cursor.execute("SELECT clicks_stickman FROM informacion WHERE id = ?", (1,))
+    fila = cursor.fetchone()
+    clicks_stickman = fila[0] if fila else None
+
 
 
 def actualizar_pantalla():
@@ -143,12 +187,15 @@ def mejorar_clicks_stickman():
     else:
         estado_de_mejora.config(text="No tienes suficientes clicks para hacer mejorar los golpes de los stickmans")
 # Ventana principal
+
 ventana = tk.Tk()
 ventana.geometry("800x400")
 ventana.title("Clicker Game")
 
+
+
 # Contador
-notificacion = tk.Label(ventana,text="Clicks: 0", font=("Arial", 20))
+notificacion = tk.Label(ventana,text="Clicks: ", font=("Arial", 20))
 notificacion.pack(pady=10)
 
 # Botón principal
@@ -174,7 +221,7 @@ boton_stickmen_mejora_clicks.pack(pady=10)
 #guardad 
 
 boton_guardar = tk.Button(ventana,
-    text="GUARDADR",bg="#EEFF00",fg="#FFFFFF",font=("Arial", 8),command=guardar)
+    text="GUARDADR",bg="#EEFF00",fg="#FFFFFF",font=("Arial", 8),command=guardar2)
 boton_guardar.pack(pady=10)
 
 # estado de mejora 
@@ -196,5 +243,43 @@ temporizador.pack(pady=10)
 mensaje_guardado=tk.Label(ventana, text="")
 temporizador.pack()
 
+cargar()
+notificacion.config(text=f"Clicks: {clicks}")
 
 ventana.mainloop()
+def suma(numero1,numero2):
+    resultado=numero1+numero2
+    return resultado
+def resta(numero1,numero2):
+    resultado=numero1-numero2
+    return resultado 
+def multiplicasion(numero1,numero2):
+    resultado=numero1*numero2
+    return resultado
+def dibision(numero1,numero2):
+    resultado=numero1/numero2
+    return resultado
+
+
+while True:
+    print("======================================================================================================")
+    numero1=int(input("primer numero: "))
+    numero2=int(input("segundo numero: "))
+    signo=input("ingrese el signo: ")
+    print("======================================================================================================")
+    
+
+    if signo=="+":
+        t1=suma(numero1,numero2)
+        print(t1)
+    elif signo=="-":
+        t2=resta(numero1,numero2)
+        print(t2)
+    elif signo=="*":
+        t3=multiplicasion(numero1,numero2)
+        print(t3)
+    elif signo=="/":
+        t4=dibision(numero1,numero2)
+        print(t4)
+    else:
+        print("signo invalido "+str(signo))
