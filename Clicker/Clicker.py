@@ -1,12 +1,14 @@
 import tkinter as tk
 import time
 
-
-
 clicks = 0
 stickmen_activos = False
 tiempo_final = 0
 tiempo_stickmen=20
+necesarios_cliscks=10
+necesarios_stickman_timpo=10
+necesarios_stickman_clicks=10
+clicks_stickman=2
 
 def actualizar_pantalla():
     notificacion.config(text=f"Clicks: {clicks}")
@@ -53,7 +55,7 @@ def golpe_stickmen():
         return
 
     # Cada golpe automático suma 2 clicks
-    clicks += 2
+    clicks += clicks_stickman
     actualizar_pantalla()
 
     # Los stickmen vuelven a golpear después de 1 segundo
@@ -89,7 +91,27 @@ def desactivar_stickmen():
 
     actualizar_pantalla()
 
+# mejora de tiempo de strickman
+def mejorar_tiempo_stickman():
+    global clicks, necesarios_stickman_timpo, tiempo_stickmen
+    if clicks >=necesarios_stickman_timpo:
+        tiempo_stickmen+=10
+        necesarios_stickman_timpo*=2
+        estado_de_mejora.config(text="Has mejorar la duracion de los stickmans")
 
+    else:
+        estado_de_mejora.config(text="No tienes suficientes clicks para hacer mejorar la duracion de los stickmans")
+
+#mejora de clicks de stickman
+def mejorar_clicks_stickman():
+    global clicks, necesarios_stickman_clicks,clicks_stickman
+    if clicks >=necesarios_stickman_clicks:
+        clicks_stickman+=2
+        necesarios_stickman_clicks*=2
+        estado_de_mejora.config(text="Has mejorar los golpes de los stickmans")
+
+    else:
+        estado_de_mejora.config(text="No tienes suficientes clicks para hacer mejorar los golpes de los stickmans")
 # Ventana principal
 ventana = tk.Tk()
 ventana.geometry("800x400")
@@ -107,6 +129,22 @@ boton_click.pack(pady=10)
 boton_stickmen = tk.Button(ventana,
     text="ACTIVAR STICKMEN",bg="#00AA00",fg="#FFFFFF",font=("Arial", 14),command=activar_stickmen)
 boton_stickmen.pack(pady=10)
+
+# boton para mejorar de tiempo de los stickman 
+boton_stickmen_mejora_tiempo = tk.Button(ventana,
+    text="MEJORAR TIEMPO DE LOS STICKMAN",bg="#FF00C8",fg="#FFFFFF",font=("Arial", 12),command=mejorar_tiempo_stickman)
+boton_stickmen_mejora_tiempo.pack(pady=10)
+#fede estubo aqui :3
+
+#boton de mejora de golpe de los stickman
+boton_stickmen_mejora_clicks = tk.Button(ventana,
+    text="MEJORAR LOS CLICKS DE LOS STICKMAN",bg="#8C00FF",fg="#FFFFFF",font=("Arial", 10),command=mejorar_clicks_stickman)
+boton_stickmen_mejora_clicks.pack(pady=10)
+
+# estado de mejora 
+estado_de_mejora = tk.Label(ventana,text="")
+estado_de_mejora.pack()
+#fede estubo aqui :3
 
 # Estado de los stickmen
 estado = tk.Label(ventana,text="Los stickmen están descansando.")
