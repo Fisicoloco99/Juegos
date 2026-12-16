@@ -26,6 +26,9 @@ cursor.execute("""CREATE TABLE IF NOT EXISTS informacion(
 
 conexion.commit()  
 
+
+#guardado guarda los datos 
+
 def guardar():
     print("asdasdas")
     cursor.execute(
@@ -37,6 +40,7 @@ def guardar():
     print("asdasfasdasdas")
     mensaje_guardado.config(text="se a guardado")
 
+#sobre escribe los datos de guardado 
 
 def guardar2():
     cursor.execute("UPDATE informacion SET clicks = ? WHERE id = ?", (clicks,1))
@@ -52,6 +56,9 @@ def guardar2():
     
     
     conexion.commit()
+
+
+#carga los datos de guardado 
 
 def cargar():
     global clicks, tiempo_stickmen,necesarios_cliscks, necesarios_stickman_timpo, necesarios_stickman_clicks, clicks_stickman
