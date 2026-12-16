@@ -1,5 +1,6 @@
 import tkinter as tk
 import time
+import sqlite3 
 
 clicks = 0
 stickmen_activos = False
@@ -9,6 +10,35 @@ necesarios_cliscks=10
 necesarios_stickman_timpo=10
 necesarios_stickman_clicks=10
 clicks_stickman=2
+
+conexion = sqlite3.connect("guardado del clicker.db")  # Abre (o crea) el archivo de base de datos
+cursor = conexion.cursor()  # El cursor es el que ejecuta las consultas SQL
+
+# Crea la tabla "personas"
+cursor.execute("""CREATE TABLE IF NOT EXISTS informacion(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    clicks INTEGER,
+    tiempo_stickmen INTEGER,
+    necesarios_cliscks INTEGER,
+    necesarios_stickman_timpo INTEGER,
+    necesarios_stickman_clicks INTEGER,
+    clicks_stickman INTEGER   )""")
+
+conexion.commit()  
+
+def guardar():
+    print("asdasdas")
+    cursor.execute(
+                
+    "INSERT INTO informacion (clicks, tiempo_stickmen, necesarios_cliscks, necesarios_stickman_timpo, necesarios_stickman_clicks ,clicks_stickman ) VALUES (?,?,?,?,?,?)",(clicks,tiempo_stickmen, necesarios_cliscks, necesarios_stickman_timpo, necesarios_stickman_clicks, clicks_stickman)
+                
+    )
+    conexion.commit()   
+    print("asdasfasdasdas")
+    mensaje_guardado.config(text="se a guardado")
+
+
+
 
 def actualizar_pantalla():
     notificacion.config(text=f"Clicks: {clicks}")
@@ -141,10 +171,17 @@ boton_stickmen_mejora_clicks = tk.Button(ventana,
     text="MEJORAR LOS CLICKS DE LOS STICKMAN",bg="#8C00FF",fg="#FFFFFF",font=("Arial", 10),command=mejorar_clicks_stickman)
 boton_stickmen_mejora_clicks.pack(pady=10)
 
+#guardad 
+
+boton_guardar = tk.Button(ventana,
+    text="GUARDADR",bg="#EEFF00",fg="#FFFFFF",font=("Arial", 8),command=guardar)
+boton_guardar.pack(pady=10)
+
 # estado de mejora 
 estado_de_mejora = tk.Label(ventana,text="")
 estado_de_mejora.pack()
 #fede estubo aqui :3
+
 
 # Estado de los stickmen
 estado = tk.Label(ventana,text="Los stickmen están descansando.")
@@ -153,5 +190,11 @@ estado.pack()
 # Temporizador
 temporizador = tk.Label(ventana, text="Bonus inactivo.")
 temporizador.pack(pady=10)
+
+#mensaje guradado
+
+mensaje_guardado=tk.Label(ventana, text="")
+temporizador.pack()
+
 
 ventana.mainloop()
