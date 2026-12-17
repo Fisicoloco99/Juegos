@@ -10,7 +10,7 @@ necesarios_cliscks=10
 necesarios_stickman_timpo=10
 necesarios_stickman_clicks=10
 clicks_stickman=2
-
+capatas_estado=True
 conexion = sqlite3.connect("guardado del clicker.db")  # Abre (o crea) el archivo de base de datos
 cursor = conexion.cursor()  # El cursor es el que ejecuta las consultas SQL
 
@@ -26,9 +26,7 @@ cursor.execute("""CREATE TABLE IF NOT EXISTS informacion(
 
 conexion.commit()  
 
-
 #guardado guarda los datos 
-
 def guardar():
     print("asdasdas")
     cursor.execute(
@@ -41,7 +39,6 @@ def guardar():
     mensaje_guardado.config(text="se a guardado")
 
 #sobre escribe los datos de guardado 
-
 def guardar2():
     cursor.execute("UPDATE informacion SET clicks = ? WHERE id = ?", (clicks,1))
     print("as,fgvf")
@@ -59,7 +56,6 @@ def guardar2():
 
 
 #carga los datos de guardado 
-
 def cargar():
     global clicks, tiempo_stickmen,necesarios_cliscks, necesarios_stickman_timpo, necesarios_stickman_clicks, clicks_stickman
     
@@ -187,12 +183,31 @@ def mejorar_tiempo_stickman():
 def mejorar_clicks_stickman():
     global clicks, necesarios_stickman_clicks,clicks_stickman
     if clicks >=necesarios_stickman_clicks:
-        clicks_stickman+=2
+        clicks_stickman+=4
         necesarios_stickman_clicks*=2
         estado_de_mejora.config(text="Has mejorar los golpes de los stickmans")
 
     else:
         estado_de_mejora.config(text="No tienes suficientes clicks para hacer mejorar los golpes de los stickmans")
+
+def stickman_capatas():
+    global tiempo_stickmen
+    print("451231231")
+    if capatas_estado:
+        restante=tiempo_stickmen+10
+        restante*=1000
+        ventana.after(restante, boton_stickmen.invoke)
+
+def activar_capatas():
+    global capatas_estado
+    capatas_estado=True
+    stickman_capatas()
+
+def detenes_capatas():
+    global capatas_estado
+    capatas_estado=False
+    stickman_capatas()
+
 # Ventana principal
 
 ventana = tk.Tk()
@@ -228,8 +243,19 @@ boton_stickmen_mejora_clicks.pack(pady=10)
 #guardad 
 
 boton_guardar = tk.Button(ventana,
-    text="GUARDADR",bg="#EEFF00",fg="#FFFFFF",font=("Arial", 8),command=guardar2)
+    text="GUARDADR",bg="#EEFF00",fg="#000000",font=("Arial", 8),command=guardar2)
 boton_guardar.pack(pady=10)
+
+
+#capatas el capatas activa a los steckmans de forma automatica 
+boton_capatas = tk.Button(ventana,
+    text="ACTIVAR CAPATAS",bg="#FF7300",fg="#FFFFFF",font=("Arial", 6),command=activar_capatas)
+boton_capatas.pack(pady=10)
+
+#capatas el capatas activa a los steckmans de forma automatica 
+boton_capatas = tk.Button(ventana,
+    text="APAGAR CAPATAS",bg="#00FFFF",fg="#FFFFFF",font=("Arial", 4),command=detenes_capatas)
+boton_capatas.pack(pady=10)
 
 # estado de mejora 
 estado_de_mejora = tk.Label(ventana,text="")
@@ -254,39 +280,3 @@ cargar()
 notificacion.config(text=f"Clicks: {clicks}")
 
 ventana.mainloop()
-def suma(numero1,numero2):
-    resultado=numero1+numero2
-    return resultado
-def resta(numero1,numero2):
-    resultado=numero1-numero2
-    return resultado 
-def multiplicasion(numero1,numero2):
-    resultado=numero1*numero2
-    return resultado
-def dibision(numero1,numero2):
-    resultado=numero1/numero2
-    return resultado
-
-
-while True:
-    print("======================================================================================================")
-    numero1=int(input("primer numero: "))
-    numero2=int(input("segundo numero: "))
-    signo=input("ingrese el signo: ")
-    print("======================================================================================================")
-    
-
-    if signo=="+":
-        t1=suma(numero1,numero2)
-        print(t1)
-    elif signo=="-":
-        t2=resta(numero1,numero2)
-        print(t2)
-    elif signo=="*":
-        t3=multiplicasion(numero1,numero2)
-        print(t3)
-    elif signo=="/":
-        t4=dibision(numero1,numero2)
-        print(t4)
-    else:
-        print("signo invalido "+str(signo))
